@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>High Value Crops — Farm Integration Plan</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f0e6; font-family: Georgia, serif;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 24px 12px 48px; color: #222; }
+h1 { font-size: 1.15rem; color: #1a3d05; margin-bottom: 4px; }
+p.sub { font-size: 0.75rem; color: #639922; margin-bottom: 20px; font-style: italic; }
+
+/* MASTER CROP TABLE */
+.master { max-width: 820px; width: 100%; margin-bottom: 28px; }
+.master h2 { font-size: 1rem; color: #1a3d05; border-bottom: 2px solid #8fbe3a;
+  padding-bottom: 6px; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+th { background: #2d6a0a; color: #fff; padding: 7px 8px; text-align: left;
+  font-size: 0.76rem; }
+td { padding: 6px 8px; border-bottom: 1px solid #d4e8a8; vertical-align: top; }
+tr:nth-child(even) td { background: #f0f8e0; }
+tr:hover td { background: #dff0b8; }
+.badge { display:inline-block; padding:2px 7px; border-radius:10px;
+  font-size:0.65rem; font-weight:700; margin-right:2px; }
+.hv  { background:#c0382b; color:#fff; }
+.med { background:#185FA5; color:#fff; }
+.aro { background:#0F6E56; color:#fff; }
+.spice { background:#8a5a00; color:#fff; }
+.cimap { background:#639922; color:#fff; }
+
+/* ZONE ALLOCATION MAP */
+.zmap { max-width: 820px; width: 100%; margin-bottom: 28px; }
+.zmap h2 { font-size: 1rem; color: #1a3d05; border-bottom: 2px solid #8fbe3a;
+  padding-bottom: 6px; margin-bottom: 12px; }
+.zone-card { background: #fff; border-left: 5px solid #639922;
+  border-radius: 4px; margin-bottom: 10px; padding: 12px 16px;
+  box-shadow: 0 1px 6px rgba(50,80,10,0.08); }
+.zone-card h3 { font-size: 0.88rem; color: #1a3d05; margin-bottom: 6px; }
+.zone-card p { font-size: 0.76rem; color: #444; line-height: 1.6; }
+.zone-card.z0 { border-color: #8fbe3a; }
+.zone-card.z1 { border-color: #5fa82e; }
+.zone-card.z2 { border-color: #4a8c1c; }
+.zone-card.z3 { border-color: #2d6a0a; }
+.zone-card.z4 { border-color: #1a3d05; }
+.zone-card.peri { border-color: #c0382b; }
+
+/* MULTICROP MATRIX */
+.matrix { max-width: 820px; width: 100%; margin-bottom: 28px; }
+.matrix h2 { font-size: 1rem; color: #1a3d05; border-bottom: 2px solid #8fbe3a;
+  padding-bottom: 6px; margin-bottom: 12px; }
+.field { background:#fff; border-radius:6px; margin-bottom:10px;
+  box-shadow: 0 1px 6px rgba(50,80,10,0.08); overflow:hidden; }
+.field-hdr { padding:8px 14px; font-size:0.82rem; font-weight:700; color:#fff; }
+.f-a { background: #2d6a0a; }
+.f-b { background: #0F6E56; }
+.f-c { background: #185FA5; }
+.f-d { background: #8a5a00; }
+.field-body { padding:10px 14px; font-size:0.75rem; line-height:1.7; color:#333; }
+.field-body b { color: #1a3d05; }
+
+/* REVENUE TABLE */
+.rev { max-width: 820px; width: 100%; margin-bottom: 28px; }
+.rev h2 { font-size: 1rem; color: #1a3d05; border-bottom: 2px solid #8fbe3a;
+  padding-bottom: 6px; margin-bottom: 12px; }
+.rev-total { background: #1a3d05; color: #fff; padding: 10px 14px;
+  border-radius: 4px; font-size: 0.85rem; margin-top: 10px; }
+
+/* GOVT SCHEMES */
+.schemes { max-width: 820px; width: 100%; }
+.schemes h2 { font-size: 1rem; color: #1a3d05; border-bottom: 2px solid #8fbe3a;
+  padding-bottom: 6px; margin-bottom: 12px; }
+.scheme-item { background:#fff; padding:10px 14px; margin-bottom:8px;
+  border-radius:4px; font-size:0.75rem; line-height:1.6;
+  box-shadow: 0 1px 4px rgba(50,80,10,0.07); }
+.scheme-item b { color:#1a3d05; }
+</style>
+</head>
+<body>
+<h1>🌿 High Value Crops — Integration Plan for Lucknow Farm</h1>
+<p class="sub">Research-based · CIMAP Lucknow recommendations · UP agro-climate suited · Zone-wise placement</p>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="master">
+<h2>📋 Master High Value Crop Directory (Your Farm + Researched Additions)</h2>
+<table>
+<thead>
+<tr>
+  <th>#</th><th>Crop</th><th>Type</th><th>Market Price</th>
+  <th>Profit/Acre</th><th>Harvest Cycle</th><th>Suitability (UP/Lucknow)</th><th>Key Market</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td><td><b>Stevia</b></td>
+  <td><span class="badge hv">High Value</span><span class="badge med">Medicinal</span></td>
+  <td>₹150–300/kg (leaf)</td><td>₹80K–1.5L/acre/yr</td>
+  <td>3 harvests/year</td><td>✅ Excellent — UP adopting fast</td>
+  <td>Pharma · Beverage · Export</td>
+</tr>
+<tr>
+  <td>2</td><td><b>Safed Musli (White Musli)</b></td>
+  <td><span class="badge hv">High Value</span><span class="badge med">Medicinal</span></td>
+  <td>₹800–3,000/kg (dry)</td><td>₹1.5L–2.5L/acre/yr</td>
+  <td>1 harvest/8–10 months</td><td>✅ Very good — shade tolerant</td>
+  <td>Ayurveda · Export · Mumbai/Delhi</td>
+</tr>
+<tr>
+  <td>3</td><td><b>Mint (Mentha arvensis)</b></td>
+  <td><span class="badge aro">Aromatic</span></td>
+  <td>₹1,200–1,800/kg (oil)</td><td>₹50K–1.2L/acre</td>
+  <td>2–3 harvests/year</td><td>✅ Excellent — Barabanki/Lucknow belt famous</td>
+  <td>CIMAP buyback · Global export</td>
+</tr>
+<tr>
+  <td>4</td><td><b>Turmeric (Haldi)</b></td>
+  <td><span class="badge spice">Spice</span><span class="badge med">Medicinal</span></td>
+  <td>₹80–120/kg (raw) · ₹200–400/kg (organic)</td><td>₹80K–1.8L/acre</td>
+  <td>1 harvest/8–9 months</td><td>✅ Very good — UP climate ideal</td>
+  <td>Organic export · D2C · Processing</td>
+</tr>
+<tr>
+  <td>5</td><td><b>Shatavari</b></td>
+  <td><span class="badge hv">High Value</span><span class="badge med">Medicinal</span></td>
+  <td>₹250–550/kg (dried root)</td><td>₹4L–7L/acre</td>
+  <td>1 harvest/18–20 months</td><td>✅ Very good — subtropical zone suits</td>
+  <td>Ayurveda · Pharma · NMPB priority</td>
+</tr>
+<tr>
+  <td>6</td><td><b>Ashwagandha</b></td>
+  <td><span class="badge hv">High Value</span><span class="badge med">Medicinal</span></td>
+  <td>₹100–200/kg root · ₹500–800/kg extract</td><td>₹80K–3L/acre</td>
+  <td>1 harvest/6–8 months</td><td>✅ Excellent — dry season crop, UP perfect</td>
+  <td>Nutraceutical · Export · Pharma</td>
+</tr>
+<tr>
+  <td>7</td><td><b>Lemongrass</b></td>
+  <td><span class="badge aro">Aromatic</span></td>
+  <td>₹1,000–1,500/kg (oil)</td><td>₹1.5L–4.5L/acre</td>
+  <td>3–4 harvests/year · perennial 5yr</td><td>✅ Excellent — CIMAP Lucknow flagship</td>
+  <td>Global export · Cosmetics · Pharma</td>
+</tr>
+<tr>
+  <td>8</td><td><b>Palmarosa</b></td>
+  <td><span class="badge aro">Aromatic</span></td>
+  <td>₹2,000–3,500/kg (oil)</td><td>₹1L–2L/acre</td>
+  <td>3–4 harvests/year · perennial 5yr</td><td>✅ Very good — UP plains suitable</td>
+  <td>Perfumery · Cosmetics · Pharma</td>
+</tr>
+<tr>
+  <td>9</td><td><b>Aloe Vera</b></td>
+  <td><span class="badge hv">High Value</span><span class="badge med">Medicinal</span></td>
+  <td>₹15–30/kg leaf · ₹500–800/kg gel</td><td>₹2L–8L/acre</td>
+  <td>Perennial · harvest year-round</td><td>✅ Excellent — drought tolerant, UP warm</td>
+  <td>Cosmetics · FMCG · Pharma · Export</td>
+</tr>
+<tr>
+  <td>10</td><td><b>Kalmegh (Andrographis)</b></td>
+  <td><span class="badge med">Medicinal</span></td>
+  <td>₹60–120/kg (herb)</td><td>₹40K–80K/acre</td>
+  <td>1 harvest/90–100 days</td><td>✅ Good — shade crop, low input</td>
+  <td>Ayurveda · Pharma · Liver drugs</td>
+</tr>
+<tr>
+  <td>11</td><td><b>Tulsi (Krishna/Rama)</b></td>
+  <td><span class="badge med">Medicinal</span><span class="badge aro">Aromatic</span></td>
+  <td>₹80–150/kg herb · oil high value</td><td>₹50K–1L/acre</td>
+  <td>2–3 harvests/year</td><td>✅ Excellent — UP's own crop, CIMAP support</td>
+  <td>Herbal tea · Pharma · D2C</td>
+</tr>
+<tr>
+  <td>12</td><td><b>Vetiver (Khus)</b></td>
+  <td><span class="badge aro">Aromatic</span></td>
+  <td>₹3,000–8,000/kg (oil)</td><td>₹1.5L–3L/acre</td>
+  <td>1 harvest/12–18 months</td><td>✅ Good — deep roots, soil binder too</td>
+  <td>Perfumery · Export · Premium</td>
+</tr>
+<tr>
+  <td>13</td><td><b>Isabgol (Psyllium husk)</b></td>
+  <td><span class="badge med">Medicinal</span><span class="badge spice">Spice</span></td>
+  <td>₹80–150/kg</td><td>₹60K–1.2L/acre</td>
+  <td>1 harvest/Rabi season</td><td>✅ Good — winter crop, UP suited</td>
+  <td>Pharma · Export (top earner)</td>
+</tr>
+<tr>
+  <td>14</td><td><b>Ginger</b></td>
+  <td><span class="badge spice">Spice</span></td>
+  <td>₹40–80/kg fresh · ₹200+/kg dry organic</td><td>₹1L–2.5L/acre</td>
+  <td>1 harvest/8–10 months</td><td>✅ Good — partial shade, intercrop with arhar</td>
+  <td>D2C · Processing · Export</td>
+</tr>
+<tr>
+  <td>15</td><td><b>Marigold (African)</b></td>
+  <td><span class="badge hv">High Value</span></td>
+  <td>₹15–25/kg fresh · Oleoresin high</td><td>₹60K–1.2L/acre</td>
+  <td>3–4 harvests/year</td><td>✅ Excellent — UP climate perfect</td>
+  <td>Poultry feed · Colour extract · D2C</td>
+</tr>
+<tr style="background:#fff8e0">
+  <td colspan="8" style="padding:8px;font-size:0.72rem;color:#633806">
+    <b>🏛 CIMAP Lucknow Note:</b> CIMAP (Central Institute of Medicinal &amp; Aromatic Plants) is located in Lucknow and provides <b>free planting material, training, and buyback arrangements</b> for: Lemongrass, Palmarosa, Tulsi, Menthol Mint, and Vetiver. Visit: cimap.res.in | Contact their Technology Transfer &amp; Business Development division directly.
+  </td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="zmap">
+<h2>🗺 Zone-wise Placement of High Value Crops</h2>
+
+<div class="zone-card peri">
+  <h3>🌲 Perimeter Miyawaki Belt</h3>
+  <p>
+    <b>Shrub/Herb layer (L3–L4):</b> Tulsi (mass planting, 500–1000 plants/acre equivalent), Ashwagandha (dense ground fill), Kalmegh (shade tolerant, fits perfectly under sub-canopy), Vetiver (root system also stabilises perimeter soil), Aloe Vera (spiky natural fence effect at corners)<br/>
+    <b>Beehive benefit:</b> Lemongrass and Palmarosa borders near hive locations dramatically increase honey yield and quality.
+  </p>
+</div>
+
+<div class="zone-card z3">
+  <h3>🌾 Zone 3 — Multi-Crop Commercial Fields (High Value Integration)</h3>
+  <p>
+    <b>Field A (Cereal+Legume strip) → Add relay:</b> After wheat harvest (April), plant <b>Mint (Mentha)</b> as summer crop — this is exactly how Barabanki/Lucknow farmers do it. Mint roots in May, harvest oil in July–August. Then return to wheat in November. Perfect relay cycle.<br/><br/>
+    <b>Field B (Veg+Aromatic strip) → Integrate:</b> <b>Stevia</b> in raised beds (partial shade of taller veg is fine) · <b>Turmeric</b> intercropped with ginger in rows · <b>Marigold</b> as border — dual purpose: pest control + commercial flower harvest<br/><br/>
+    <b>Field C (Oilseed+Medicinal strip) → Integrate:</b> <b>Safed Musli</b> under partial shade of taller plants (it's a shade-preferring crop — ideal under moringa or taller borders) · <b>Isabgol</b> as winter/Rabi crop replacing mustard slot · <b>Kalmegh</b> as monsoon filler crop
+  </p>
+</div>
+
+<div class="zone-card z2">
+  <h3>💧 Zone 2 — Aromatic Block Expansion (adjacent to Well)</h3>
+  <p>
+    Expand the aromatic section with dedicated micro-plots:<br/>
+    <b>Plot 1 — Lemongrass block</b> (most water-efficient, perennial 5 yrs, CIMAP buyback available)<br/>
+    <b>Plot 2 — Palmarosa block</b> (pairs perfectly with distillation unit in Zone 0)<br/>
+    <b>Plot 3 — Shatavari bed</b> (18–20 month crop, high value, needs partial shade — place near fruit orchard edge)<br/>
+    <b>Plot 4 — Aloe Vera block</b> (drought tolerant, low water demand, near well for easy irrigation)
+  </p>
+</div>
+
+<div class="zone-card z1">
+  <h3>🌱 Zone 1 — Nursery (High Value Seedling Production)</h3>
+  <p>
+    The nursery becomes a <b>high value seedling business</b> in itself:<br/>
+    Propagate: Stevia cuttings · Shatavari seedlings · Safed Musli tubers · Lemongrass slips · Palmarosa slips · Tulsi seedlings<br/>
+    These are <b>scarce and high-demand</b> planting materials in UP. Farmers nearby will pay ₹5–15/sapling.<br/>
+    At 10,000 saplings/cycle × 3 cycles/year = ₹1.5L–4.5L/year from nursery alone.
+  </p>
+</div>
+
+<div class="zone-card z0">
+  <h3>⚙️ Zone 0 — Processing Unit (High Value Outputs)</h3>
+  <p>
+    The extended processing unit now produces:<br/>
+    <b>Essential oils</b> (Lemongrass oil · Palmarosa oil · Mint oil · Vetiver oil) — steam distillation unit (AIF eligible)<br/>
+    <b>Herbal powders</b> (Ashwagandha root powder · Shatavari powder · Turmeric powder · Stevia leaf powder)<br/>
+    <b>Value-added products</b> (Aloe vera gel · Tulsi honey · Turmeric latte mix · Ginger-turmeric shots)<br/>
+    <b>D2C brand</b> — sell directly to Lucknow wellness consumers + online (Amazon, Flipkart, own website)
+  </p>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="matrix">
+<h2>🔄 Multi-Crop Field Matrix (Updated with High Value Crops)</h2>
+
+<div class="field">
+  <div class="field-hdr f-a">Field A — Cereal + Legume + Mint Relay (Kharif–Rabi–Zaid cycle)</div>
+  <div class="field-body">
+    <b>Kharif (June–Oct):</b> Maize (main) + Arhar/Moong (intercrop) + Marigold border<br/>
+    <b>Rabi (Nov–Mar):</b> Wheat (main) + Isabgol (strip crop) + Mustard border<br/>
+    <b>Zaid/Summer (Apr–Jun):</b> <b>Mint (Mentha) — high value summer relay</b> — full field after wheat harvest<br/>
+    <b>Companion system:</b> Lemongrass permanent border row — no tilling, perennial income<br/>
+    <b>Revenue logic:</b> 3 crops/year instead of 1 — wheat ₹40K + mint oil ₹60–80K + arhar ₹20K = ₹1.2–1.4L/season
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-hdr f-b">Field B — Vegetable + Stevia + Turmeric + Ginger (intercrop beds)</div>
+  <div class="field-body">
+    <b>Permanent beds (raised, 3ft wide):</b> Stevia plants (4 plants/sqft · 3 harvests/year · high value leaf)<br/>
+    <b>Intercrop rows between Stevia:</b> Turmeric (Jun–Feb) · Ginger (Jun–Dec)<br/>
+    <b>Companion border:</b> Marigold full border — pest control + commercial harvest<br/>
+    <b>Seasonal fill:</b> Leafy greens (methi, spinach, coriander) in winter in gaps<br/>
+    <b>Revenue logic:</b> Stevia ₹80–150K + Turmeric ₹80K + Ginger ₹60K + Marigold ₹30K = ₹2.5–4L/acre/year
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-hdr f-c">Field C — Medicinal High Value Block (Safed Musli + Shatavari + Kalmegh)</div>
+  <div class="field-body">
+    <b>Main crop:</b> Safed Musli (Jun–Mar, 9 months) — needs partial shade, high value tuber<br/>
+    <b>Shade provider:</b> Moringa poles at 6ft spacing (provides perfect 30–40% shade for musli)<br/>
+    <b>Intercrop in gaps:</b> Kalmegh (monsoon fast crop, 90 days, clears before musli peaks)<br/>
+    <b>Next cycle:</b> Shatavari (18–20 months) rotated with musli on alternate years<br/>
+    <b>Revenue logic:</b> Safed Musli ₹1.5–2.5L + Shatavari ₹4–7L (18-month) + Kalmegh ₹40K = top earning field
+  </div>
+</div>
+
+<div class="field">
+  <div class="field-hdr f-d">Zone 2 Aromatic Block — Lemongrass + Palmarosa + Aloe Vera + Vetiver</div>
+  <div class="field-body">
+    <b>Plot 1 — Lemongrass</b> (0.5 acre): Perennial 5 years · 3–4 oil harvests/year · CIMAP buyback<br/>
+    <b>Plot 2 — Palmarosa</b> (0.5 acre): Perennial 5 years · Rose-scented oil · Perfumery market<br/>
+    <b>Plot 3 — Aloe Vera</b> (0.25 acre): Year-round leaf harvest · gel processing in Zone 0<br/>
+    <b>Plot 4 — Vetiver border</b> (perimeter of Zone 2): Soil stabilisation + premium oil after 18 months<br/>
+    <b>Revenue logic:</b> Lemongrass ₹1.5–4.5L + Palmarosa ₹1–2L + Aloe ₹2–4L = ₹4.5–10.5L from 1.25 acres
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="rev">
+<h2>💰 Projected Annual Revenue (3-acre farm at maturity, Year 3+)</h2>
+<table>
+<thead>
+<tr><th>Crop / System</th><th>Area</th><th>Annual Revenue (est.)</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Mint (Mentha) relay</td><td>0.5 ac</td><td>₹40,000–60,000</td><td>Summer relay after wheat</td></tr>
+<tr><td>Stevia</td><td>0.25 ac</td><td>₹30,000–50,000</td><td>3 leaf harvests/year</td></tr>
+<tr><td>Turmeric + Ginger</td><td>0.25 ac</td><td>₹50,000–90,000</td><td>Organic premium price</td></tr>
+<tr><td>Safed Musli</td><td>0.25 ac</td><td>₹40,000–70,000</td><td>Alternate years with shatavari</td></tr>
+<tr><td>Shatavari</td><td>0.25 ac</td><td>₹1,00,000–1,75,000</td><td>Every 18–20 months</td></tr>
+<tr><td>Ashwagandha</td><td>perimeter</td><td>₹20,000–40,000</td><td>Perimeter + field edges</td></tr>
+<tr><td>Lemongrass (oil)</td><td>0.5 ac</td><td>₹75,000–2,25,000</td><td>CIMAP buyback available</td></tr>
+<tr><td>Palmarosa (oil)</td><td>0.5 ac</td><td>₹50,000–1,00,000</td><td>Premium perfumery market</td></tr>
+<tr><td>Aloe Vera</td><td>0.25 ac</td><td>₹50,000–2,00,000</td><td>Gel processing adds value</td></tr>
+<tr><td>Tulsi</td><td>perimeter+beds</td><td>₹20,000–40,000</td><td>Herbal tea + D2C</td></tr>
+<tr><td>Kalmegh</td><td>intercrop</td><td>₹15,000–25,000</td><td>Fast 90-day filler</td></tr>
+<tr><td>Marigold</td><td>border rows</td><td>₹15,000–30,000</td><td>Pest control + income</td></tr>
+<tr><td>Seasonal vegetables (D2C)</td><td>0.5 ac</td><td>₹60,000–1,20,000</td><td>Weekly boxes Lucknow</td></tr>
+<tr><td>Dairy (2→4 cows)</td><td>—</td><td>₹1,68,000–3,12,000</td><td>A2 milk + ghee</td></tr>
+<tr><td>Nursery sapling sales</td><td>—</td><td>₹75,000–1,50,000</td><td>High value seedlings scarce in UP</td></tr>
+<tr><td>Cold storage fees (community)</td><td>—</td><td>₹60,000–1,20,000</td><td>Neighbour farmers fee</td></tr>
+<tr><td>Processing (oils, powders, ghee)</td><td>—</td><td>₹1,50,000–3,00,000</td><td>Value-add multiplier</td></tr>
+<tr><td>Honey (10 hives from Month 6)</td><td>—</td><td>₹60,000–1,20,000</td><td>Tulsi+Lemongrass honey premium</td></tr>
+</tbody>
+</table>
+<div class="rev-total">
+  📊 Estimated Total Annual Revenue at Maturity (Year 3+): <b>₹8,00,000 — ₹18,00,000 / year</b> from 3 acres<br/>
+  <span style="font-size:0.75rem;opacity:0.85">Conservative base: ₹8L | Realistic mid: ₹12L | Optimistic with processing: ₹18L+</span>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="schemes">
+<h2>🏛 Government Schemes for High Value Medicinal Crops</h2>
+
+<div class="scheme-item">
+  <b>National Medicinal Plants Board (NMPB)</b> — 30–75% subsidy on cultivation of priority medicinal plants including Shatavari, Safed Musli, Ashwagandha, Kalmegh, Tulsi. Apply via State Medicinal Plants Board (SMPB), UP.
+</div>
+<div class="scheme-item">
+  <b>CSIR-Aroma Mission (CIMAP Lucknow)</b> — Free planting material (lemongrass, palmarosa, mint, tulsi slips) + training + buyback for oil. Located in your backyard! Visit: cimap.res.in · Phone: 0522-2718500
+</div>
+<div class="scheme-item">
+  <b>Paramparagat Krishi Vikas Yojana (PKVY)</b> — ₹50,000/hectare over 3 years for organic farming conversion. Ideal for your medicinal crop plots. Apply via UP Agriculture Dept.
+</div>
+<div class="scheme-item">
+  <b>Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PMFME)</b> — Up to ₹10L credit-linked subsidy for processing units (oil distillation, herbal powder, ghee processing). Apply via MoFPI portal.
+</div>
+<div class="scheme-item">
+  <b>UP One District One Product (ODOP)</b> — Lucknow is Chikan but agri-processing FPOs can access ODOP branding and market access support for herbal/organic products. Contact: MSME Dept UP.
+</div>
+<div class="scheme-item">
+  <b>Agriculture Infrastructure Fund (AIF)</b> — Already in your plan — extend to cover the <b>essential oil distillation unit</b> (steam distillation plant is an AIF-eligible post-harvest asset). Up to ₹2Cr at 3% interest subvention.
+</div>
+<div class="scheme-item">
+  <b>Export promotion via APEDA</b> — Organic turmeric, lemongrass oil, palmarosa oil are major export items. Register on APEDA portal for export code, premium market access, and organic certification cost sharing.
+</div>
+</div>
+</body>
+</html>

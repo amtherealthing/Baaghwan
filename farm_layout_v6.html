@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Farm Layout v6 — Lucknow UP</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:#1a2e0a; --bark:#4a3520; --leaf:#2d6a0a; --moss:#5fa82e;
+  --lime:#8fbe3a; --straw:#f5f0e0; --cream:#fdfaf2; --clay:#c8a060;
+  --sky:#b8d8f8; --blush:#f0d0e0; --fire:#c0382b; --plum:#8a2448;
+  --gold:#d4a020; --teal:#0F6E56; --navy:#185FA5; --pink:#d966aa;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--straw);font-family:'Source Serif 4',Georgia,serif;padding:0 0 60px;}
+
+.hdr{background:var(--ink);color:var(--straw);padding:20px 28px 16px;
+  display:flex;align-items:flex-end;gap:18px;border-bottom:4px solid var(--lime);}
+.hdr h1{font-family:'Playfair Display',Georgia,serif;font-size:1.4rem;letter-spacing:.03em;line-height:1.2;}
+.hdr p{font-size:.7rem;color:var(--lime);margin-top:3px;letter-spacing:.05em;}
+.vbadge{background:var(--lime);color:var(--ink);font-family:'Playfair Display',serif;
+  font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:2px;letter-spacing:.1em;white-space:nowrap;}
+
+/* BIOGAS NOTE */
+.biogas-note{max-width:1160px;margin:14px auto 0;padding:0 14px;}
+.biogas-note .box{background:#fff8e8;border-left:4px solid var(--gold);border-radius:3px;
+  padding:10px 16px;font-size:.74rem;color:#5a3000;line-height:1.6;}
+.biogas-note b{color:#8a5a00;}
+
+.wrap{display:flex;gap:0;max-width:1160px;margin:14px auto 0;padding:0 14px;}
+.farm-col{flex:1 1 560px;min-width:0;}
+.info-col{flex:0 0 310px;padding-left:16px;}
+
+.map-wrap{border:2px solid var(--leaf);border-radius:6px;background:var(--cream);
+  box-shadow:4px 6px 24px rgba(26,46,10,.14);overflow:hidden;}
+.map-wrap svg{display:block;width:100%;height:auto;}
+
+.panel{background:var(--cream);border:1px solid var(--lime);border-radius:5px;
+  margin-bottom:12px;overflow:hidden;box-shadow:2px 3px 10px rgba(26,46,10,.08);}
+.panel-hdr{padding:7px 13px;font-family:'Playfair Display',serif;font-size:.8rem;
+  font-weight:700;letter-spacing:.04em;color:var(--cream);background:var(--leaf);}
+.panel-body{padding:9px 13px;font-size:.71rem;line-height:1.8;color:var(--ink);}
+.panel-body b{color:var(--leaf);}
+
+.tag{display:inline-block;padding:1px 5px;border-radius:2px;font-size:.61rem;font-weight:700;margin:1px;}
+.t-hv{background:var(--fire);color:#fff;}
+.t-aro{background:var(--teal);color:#fff;}
+.t-med{background:var(--navy);color:#fff;}
+.t-spc{background:var(--gold);color:var(--ink);}
+
+.rev-box{background:var(--ink);color:var(--straw);border-radius:5px;padding:11px 13px;
+  font-size:.71rem;line-height:1.7;margin-bottom:12px;}
+.rev-box h3{font-family:'Playfair Display',serif;font-size:.82rem;color:var(--lime);
+  margin-bottom:7px;letter-spacing:.04em;}
+.rev-box .big{font-size:1rem;color:var(--lime);font-weight:700;}
+.rev-row{display:flex;justify-content:space-between;}
+.rev-row span:last-child{color:var(--lime);}
+
+.legend{background:var(--cream);border:1px solid var(--lime);border-radius:5px;
+  padding:11px 13px;font-size:.69rem;color:var(--ink);}
+.legend h3{font-family:'Playfair Display',serif;font-size:.76rem;color:var(--leaf);
+  margin-bottom:7px;letter-spacing:.04em;}
+.lg{display:flex;align-items:center;gap:5px;margin-bottom:3px;}
+.ld{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.ls{width:11px;height:11px;border-radius:2px;flex-shrink:0;}
+.abbr{display:grid;grid-template-columns:1fr 1fr;gap:1px 8px;font-size:.64rem;
+  color:var(--ink);line-height:1.65;margin-top:7px;padding-top:6px;border-top:1px solid #c8e495;}
+.abbr span{color:var(--leaf);font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <h1>🌿 Permaculture Farm — Lucknow, Uttar Pradesh</h1>
+    <p>MIYAWAKI BELT · PINK TRUMPET TREE · MULTI-CROP HVC · KITCHEN IN Z2 · ACTIVITY COURT · CORRECTED BIOGAS</p>
+  </div>
+  <div class="vbadge">V6 · 2026</div>
+</div>
+
+<!-- Biogas correction note -->
+<div class="biogas-note">
+  <div class="box">
+    ✅ <b>Biogas sizing confirmed &amp; corrected:</b> 2 starting cows produce ~20 kg dung/day → <b>1 m³ digester</b> is sufficient. 4-cow shed capacity = <b>2 m³ digester</b> max. A fixed-dome plant of 2 m³ is roughly <b>1.5m diameter × 1.5m tall</b> — compact, about the size of a large compost bay. Previously shown size was 4–5× too large. V6 shows correct proportional footprint. The full installation incl. inlet/outlet tanks fits in ~6–8 m² total. <b>NBMMP subsidy</b> covers 30–50% of cost (~₹15,000–25,000 for a 2 m³ plant).
+  </div>
+</div>
+
+<div class="wrap">
+<div class="farm-col">
+<div class="map-wrap">
+<svg viewBox="0 0 600 1130" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="h1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="5" stroke="#2d6a0a" stroke-width="0.5" opacity="0.22"/>
+  </pattern>
+  <pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+    <line x1="0" y1="0" x2="0" y2="5" stroke="#0F6E56" stroke-width="0.5" opacity="0.22"/>
+  </pattern>
+  <pattern id="h3" width="4" height="4" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r=".7" fill="#8a5a00" opacity="0.2"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#2d6a0a" stroke-width="1.5" stroke-linecap="round"/>
+  </marker>
+</defs>
+
+<!-- OUTER BOUNDARY -->
+<rect x="18" y="18" width="564" height="1094" rx="5" fill="#fdfaf2" stroke="#2d6a0a" stroke-width="1.5" opacity="0.18"/>
+
+<!-- COMPASS -->
+<g transform="translate(562,42)">
+  <circle r="18" fill="#1a2e0a" stroke="#8fbe3a" stroke-width="1"/>
+  <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-family="Playfair Display,Georgia" font-size="10" font-weight="700" fill="#f5f0e0">N</text>
+  <line x1="0" y1="-5" x2="0" y2="-14" stroke="#8fbe3a" stroke-width="1.2" marker-end="url(#arr)"/>
+</g>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- PERIMETER BELT FILLS -->
+<rect x="18" y="18"  width="564" height="92" rx="4" fill="#c8e8a0" opacity="0.5"/><!-- N -->
+<rect x="18" y="110" width="74"  height="880" fill="#c8e8a0" opacity="0.45"/><!-- W -->
+<rect x="508" y="110" width="74" height="880" fill="#c8e8a0" opacity="0.45"/><!-- E -->
+
+<!-- Perimeter header -->
+<text x="300" y="34" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="9.5" font-weight="700" fill="#1a3d05">MIYAWAKI PERIMETER FOREST BELT — N · E · W · Front fence (S)</text>
+<text x="300" y="50" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7.5" fill="#3B6D11">4 Layers · 1 Gulmohar + 1 Pink Trumpet per side · Canopy → Sub-canopy → Shrub → Herb</text>
+
+<!-- Layer key -->
+<rect x="24"  y="58" width="50" height="11" rx="2" fill="#2d6a0a"/><text x="49"  y="64.5" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">L1 Canopy</text>
+<rect x="78"  y="58" width="60" height="11" rx="2" fill="#5fa82e"/><text x="108" y="64.5" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">L2 Sub-canopy</text>
+<rect x="142" y="58" width="46" height="11" rx="2" fill="#9ecf3e"/><text x="165" y="64.5" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#1a3d05">L3 Shrub</text>
+<rect x="192" y="58" width="56" height="11" rx="2" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.4"/><text x="220" y="64.5" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#1a3d05">L4 Herb/HVC</text>
+<circle cx="265" cy="64" r="6" fill="#c0382b" stroke="#7a1f1f" stroke-width="0.4"/>
+<text x="275" y="64" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">Gulmohar</text>
+<circle cx="335" cy="64" r="6" fill="#d966aa" stroke="#8a2448" stroke-width="0.4"/>
+<text x="345" y="64" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">Pink Trumpet</text>
+
+<!-- ═══════════════════ NORTH PERIMETER ═══════════════════ -->
+<!-- 
+  North side perimeter length ≈ full width.
+  1 Gulmohar at 1/3 from left, 1 Pink Trumpet at 2/3 from left.
+  Rest = Canopy (Jam, Aam), Sub-canopy, Shrub interspersed.
+-->
+
+<!-- L1 Canopy row N (y≈78) -->
+<circle cx="40"  cy="76" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.5"/>
+<text x="40"  y="76" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">Jam</text>
+
+<circle cx="84"  cy="72" r="14" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.5"/>
+<text x="84"  y="72" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">Aam</text>
+
+<circle cx="130" cy="76" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.5"/>
+<text x="130" y="76" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">Jam</text>
+
+<!-- GULMOHAR N — at ~1/3 = x≈200 -->
+<circle cx="196" cy="72" r="14" fill="#c0382b" stroke="#7a1f1f" stroke-width="0.8"/>
+<text x="196" y="72" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">Gulm</text>
+<text x="196" y="86" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#7a1f1f">1 of 1</text>
+
+<circle cx="242" cy="76" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.5"/>
+<text x="242" y="76" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">Aam</text>
+
+<circle cx="286" cy="72" r="14" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.5"/>
+<text x="286" y="72" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">Jam</text>
+
+<!-- PINK TRUMPET N — at ~2/3 = x≈370 -->
+<circle cx="370" cy="72" r="14" fill="#d966aa" stroke="#8a2448" stroke-width="0.8"/>
+<text x="370" y="72" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">PkTrp</text>
+<text x="370" y="86" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#8a2448">1 of 1</text>
+
+<circle cx="414" cy="76" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.5"/>
+<text x="414" y="76" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">Aam</text>
+
+<circle cx="456" cy="72" r="14" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.5"/>
+<text x="456" y="72" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">Jam</text>
+
+<circle cx="500" cy="76" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.5"/>
+<text x="500" y="76" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#fff">Aam</text>
+
+<!-- L2 Sub-canopy N (y≈100) -->
+<circle cx="60"  cy="100" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="60"  y="100" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Aml</text>
+<circle cx="107" cy="103" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="107" y="103" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Guv</text>
+<circle cx="155" cy="100" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="155" y="100" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Anar</text>
+<circle cx="220" cy="103" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="220" y="103" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Lem</text>
+<circle cx="263" cy="100" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="263" y="100" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Mng</text>
+<circle cx="328" cy="103" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="328" y="103" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Aml</text>
+<circle cx="392" cy="100" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="392" y="100" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Guv</text>
+<circle cx="435" cy="103" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="435" y="103" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Anar</text>
+<circle cx="478" cy="100" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="478" y="100" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Lem</text>
+<circle cx="522" cy="103" r="8" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="522" y="103" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Mng</text>
+
+<!-- L3/L4 shrub N (y≈113) -->
+<circle cx="40"  cy="112" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="40"  y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Tul</text>
+<circle cx="84"  cy="112" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="84"  y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Ash</text>
+<circle cx="130" cy="112" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="130" y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Cur</text>
+<circle cx="176" cy="112" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="176" y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Klm</text>
+<circle cx="242" cy="112" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="242" y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Ppw</text>
+<circle cx="286" cy="112" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="286" y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Bam</text>
+<circle cx="340" cy="112" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="340" y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Tul</text>
+<circle cx="414" cy="112" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="414" y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Ash</text>
+<circle cx="456" cy="112" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="456" y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Cur</text>
+<circle cx="500" cy="112" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="500" y="112" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4.5" fill="#1a3d05">Klm</text>
+
+<!-- ═══════════════════ WEST PERIMETER ═══════════════════ -->
+<!--
+  West side vertical length = rows from y≈130 to y≈990.
+  Total ~860px. 1/3 = ~287 → Gulmohar at y≈420; 2/3 = ~573 → Pink Trumpet at y≈704.
+  Canopy col x≈34, Sub col x≈57, Shrub col x≈75
+-->
+<!-- Canopy col west -->
+<circle cx="34" cy="150" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="150" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="34" cy="208" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="208" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<circle cx="34" cy="266" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="266" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="34" cy="324" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="324" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<!-- GULMOHAR W at 1/3 -->
+<circle cx="34" cy="420" r="13" fill="#c0382b" stroke="#7a1f1f" stroke-width="0.8"/>
+<text x="34" y="420" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Gulm</text>
+<circle cx="34" cy="380" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="380" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="34" cy="463" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="463" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<circle cx="34" cy="522" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="522" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="34" cy="581" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="581" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<circle cx="34" cy="640" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="640" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<!-- PINK TRUMPET W at 2/3 -->
+<circle cx="34" cy="704" r="13" fill="#d966aa" stroke="#8a2448" stroke-width="0.8"/>
+<text x="34" y="704" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">PkTrp</text>
+<circle cx="34" cy="763" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="763" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<circle cx="34" cy="822" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="822" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="34" cy="878" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="34" y="878" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<!-- Sub col west -->
+<circle cx="57" cy="178" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="178" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Aml</text>
+<circle cx="57" cy="237" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="237" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Mng</text>
+<circle cx="57" cy="295" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="295" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Guv</text>
+<circle cx="57" cy="352" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="352" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Anar</text>
+<circle cx="57" cy="440" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="440" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Lem</text>
+<circle cx="57" cy="492" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="492" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Aml</text>
+<circle cx="57" cy="550" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="550" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Mng</text>
+<circle cx="57" cy="609" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="609" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Guv</text>
+<circle cx="57" cy="733" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="733" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Anar</text>
+<circle cx="57" cy="793" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="793" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Lem</text>
+<circle cx="57" cy="850" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="57" y="850" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Aml</text>
+<!-- Shrub west -->
+<circle cx="74" cy="162" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="74" y="162" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Tul</text>
+<circle cx="74" cy="222" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="74" y="222" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Ash</text>
+<circle cx="74" cy="280" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="74" y="280" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Klm</text>
+<circle cx="74" cy="338" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="74" y="338" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Cur</text>
+<circle cx="74" cy="396" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="74" y="396" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Bam</text>
+<circle cx="74" cy="475" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="74" y="475" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Ppw</text>
+<circle cx="74" cy="536" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="74" y="536" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Tul</text>
+<circle cx="74" cy="596" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="74" y="596" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Ash</text>
+<circle cx="74" cy="669" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="74" y="669" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Bam</text>
+<circle cx="74" cy="748" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="74" y="748" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Klm</text>
+<circle cx="74" cy="808" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="74" y="808" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Cur</text>
+<circle cx="74" cy="864" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="74" y="864" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Tul</text>
+<!-- West beehives -->
+<rect x="44" y="906" width="16" height="12" rx="2" fill="#d4a020" stroke="#8a5a00" stroke-width="0.5"/>
+<rect x="44" y="922" width="16" height="12" rx="2" fill="#d4a020" stroke="#8a5a00" stroke-width="0.5"/>
+<rect x="44" y="938" width="16" height="12" rx="2" fill="#f5d580" stroke="#8a5a00" stroke-dasharray="2 2" stroke-width="0.5"/>
+<text x="34" y="960" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#633806">Hives</text>
+
+<!-- ═══════════════════ EAST PERIMETER (mirror) ═══════════════════ -->
+<circle cx="566" cy="150" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="150" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<circle cx="566" cy="208" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="208" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="566" cy="266" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="266" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<circle cx="566" cy="324" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="324" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="566" cy="380" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="380" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<!-- GULMOHAR E at 1/3 -->
+<circle cx="566" cy="420" r="13" fill="#c0382b" stroke="#7a1f1f" stroke-width="0.8"/>
+<text x="566" y="420" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Gulm</text>
+<circle cx="566" cy="463" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="463" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="566" cy="522" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="522" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<circle cx="566" cy="581" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="581" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="566" cy="640" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="640" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<!-- PINK TRUMPET E at 2/3 -->
+<circle cx="566" cy="704" r="13" fill="#d966aa" stroke="#8a2448" stroke-width="0.8"/>
+<text x="566" y="704" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">PkTrp</text>
+<circle cx="566" cy="763" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="763" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<circle cx="566" cy="822" r="13" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="822" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Aam</text>
+<circle cx="566" cy="878" r="12" fill="#2d6a0a" stroke="#1a3d05" stroke-width="0.4"/>
+<text x="566" y="878" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Jam</text>
+<!-- Sub col east -->
+<circle cx="543" cy="178" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="178" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Lem</text>
+<circle cx="543" cy="237" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="237" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Anar</text>
+<circle cx="543" cy="295" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="295" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Guv</text>
+<circle cx="543" cy="352" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="352" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Mng</text>
+<circle cx="543" cy="440" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="440" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Aml</text>
+<circle cx="543" cy="492" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="492" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Lem</text>
+<circle cx="543" cy="550" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="550" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Guv</text>
+<circle cx="543" cy="609" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="609" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Anar</text>
+<circle cx="543" cy="733" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="733" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Mng</text>
+<circle cx="543" cy="793" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="793" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Aml</text>
+<circle cx="543" cy="850" r="7" fill="#5fa82e" stroke="#3B6D11" stroke-width="0.3"/>
+<text x="543" y="850" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Lem</text>
+<!-- Shrub east -->
+<circle cx="526" cy="162" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="526" y="162" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Ash</text>
+<circle cx="526" cy="222" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="526" y="222" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Bam</text>
+<circle cx="526" cy="280" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="526" y="280" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Tul</text>
+<circle cx="526" cy="338" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="526" y="338" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Cur</text>
+<circle cx="526" cy="396" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="526" y="396" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Ppw</text>
+<circle cx="526" cy="475" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="526" y="475" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Klm</text>
+<circle cx="526" cy="536" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="526" y="536" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Ash</text>
+<circle cx="526" cy="596" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="526" y="596" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Tul</text>
+<circle cx="526" cy="669" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="526" y="669" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Bam</text>
+<circle cx="526" cy="748" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="526" y="748" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Cur</text>
+<circle cx="526" cy="808" r="5" fill="#9ecf3e" stroke="#3B6D11" stroke-width="0.2"/>
+<text x="526" y="808" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Ash</text>
+<circle cx="526" cy="864" r="5" fill="#c8e870" stroke="#8fbe3a" stroke-width="0.2"/>
+<text x="526" y="864" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="4" fill="#1a3d05">Klm</text>
+<!-- East beehives -->
+<rect x="540" y="906" width="16" height="12" rx="2" fill="#d4a020" stroke="#8a5a00" stroke-width="0.5"/>
+<rect x="540" y="922" width="16" height="12" rx="2" fill="#d4a020" stroke="#8a5a00" stroke-width="0.5"/>
+<rect x="540" y="938" width="16" height="12" rx="2" fill="#f5d580" stroke="#8a5a00" stroke-dasharray="2 2" stroke-width="0.5"/>
+<text x="566" y="960" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#633806">Hives</text>
+
+<!-- ═══════════ INNER ZONES x:92–508, w=416 ═══════════ -->
+
+<!-- ZONE 4 — Timber -->
+<rect x="92" y="110" width="416" height="110" rx="3" fill="#daedb0" stroke="#8fbe3a" stroke-width="0.4" opacity="0.55"/>
+<text x="300" y="126" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="9" font-weight="700" fill="#1a3d05">Zone 4 — Timber &amp; Deep-root Fruit</text>
+<circle cx="116" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="116" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Pop</text>
+<circle cx="154" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="154" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Bam</text>
+<circle cx="192" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="192" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Shi</text>
+<circle cx="232" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="232" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Pop</text>
+<circle cx="272" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="272" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Bam</text>
+<circle cx="312" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="312" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Shi</text>
+<circle cx="352" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="352" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Pop</text>
+<circle cx="392" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="392" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Bam</text>
+<circle cx="432" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="432" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Shi</text>
+<circle cx="478" cy="160" r="10" fill="#4a8c1c" stroke="#3B6D11" stroke-width="0.4"/><text x="478" y="160" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">Pop</text>
+<!-- row 2 -->
+<circle cx="135" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="135" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Sub</text>
+<circle cx="173" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="173" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Nm</text>
+<circle cx="211" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="211" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Sub</text>
+<circle cx="252" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="252" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Vtv</text>
+<circle cx="292" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="292" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Nm</text>
+<circle cx="332" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="332" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Sub</text>
+<circle cx="372" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="372" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Nm</text>
+<circle cx="412" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="412" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Vtv</text>
+<circle cx="455" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="455" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Sub</text>
+<circle cx="495" cy="196" r="7" fill="#7abf30" stroke="#3B6D11" stroke-width="0.3"/><text x="495" y="196" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#fff">Nm</text>
+
+<!-- ═══ ZONE 3 — MULTICROP ═══ -->
+<rect x="92" y="228" width="416" height="196" rx="3" fill="#eaf3de" stroke="#639922" stroke-width="0.4" opacity="0.5"/>
+<text x="300" y="245" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="9" font-weight="700" fill="#1a3d05">Zone 3 — Multi-Crop Commercial Fields</text>
+
+<!-- Field A -->
+<rect x="98"  y="254" width="128" height="158" rx="3" fill="#c8e495" stroke="#3B6D11" stroke-width="0.5"/>
+<rect x="98"  y="254" width="128" height="158" rx="3" fill="url(#h1)" opacity="0.5"/>
+<text x="162" y="271" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="8" font-weight="700" fill="#1a3d05">Field A</text>
+<text x="162" y="284" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#27500A">Kharif: Maize+Arhar</text>
+<text x="162" y="297" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#27500A">Rabi: Wheat+Isabgol</text>
+<text x="162" y="310" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#c0382b">★ Summer: MINT relay</text>
+<text x="162" y="323" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#0F6E56">Permanent: Lemongrass</text>
+<rect x="104" y="336" width="116" height="68" rx="2" fill="#fff" opacity="0.55" stroke="#8fbe3a" stroke-width="0.3"/>
+<text x="162" y="352" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#2d6a0a">₹1.2–1.4L/yr</text>
+<text x="162" y="365" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">3 crops/yr cycle</text>
+<text x="162" y="378" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">Mint oil→CIMAP</text>
+<text x="162" y="391" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">Isabgol→pharma</text>
+<text x="162" y="404" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">Marigold companion</text>
+
+<!-- Field B -->
+<rect x="236" y="254" width="140" height="158" rx="3" fill="#d0f0e4" stroke="#0F6E56" stroke-width="0.5"/>
+<rect x="236" y="254" width="140" height="158" rx="3" fill="url(#h2)" opacity="0.35"/>
+<text x="306" y="271" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="8" font-weight="700" fill="#04342C">Field B</text>
+<text x="306" y="284" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#0F6E56">Stevia raised beds</text>
+<text x="306" y="297" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#0F6E56">Inter: Turmeric+Ginger</text>
+<text x="306" y="310" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#c0382b">★ Marigold border</text>
+<text x="306" y="323" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#0F6E56">Winter: Leafy greens</text>
+<rect x="242" y="336" width="128" height="68" rx="2" fill="#fff" opacity="0.55" stroke="#0F6E56" stroke-width="0.3"/>
+<text x="306" y="352" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#0F6E56">₹2.5–4L/yr</text>
+<text x="306" y="365" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">3 Stevia harvest/yr</text>
+<text x="306" y="378" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">Organic Turmeric export</text>
+<text x="306" y="391" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">D2C: Turmeric shots</text>
+<text x="306" y="404" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">Aloe border row</text>
+
+<!-- Field C -->
+<rect x="386" y="254" width="116" height="158" rx="3" fill="#f0ead0" stroke="#8a6c10" stroke-width="0.5"/>
+<rect x="386" y="254" width="116" height="158" rx="3" fill="url(#h3)" opacity="0.55"/>
+<text x="444" y="271" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="8" font-weight="700" fill="#412402">Field C</text>
+<text x="444" y="284" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#633806">Safed Musli</text>
+<text x="444" y="297" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#633806">under Moringa shade</text>
+<text x="444" y="310" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#c0382b">★ Shatavari (alt yr)</text>
+<text x="444" y="323" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#633806">Kalmegh filler 90d</text>
+<rect x="392" y="336" width="104" height="68" rx="2" fill="#fff" opacity="0.55" stroke="#8a6c10" stroke-width="0.3"/>
+<text x="444" y="352" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#8a5a00">₹4–7L/18 months</text>
+<text x="444" y="365" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">Highest value field</text>
+<text x="444" y="378" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">NMPB 30% subsidy</text>
+<text x="444" y="391" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">Pharma buyback avail</text>
+<text x="444" y="404" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">Ash border</text>
+
+<!-- ═══ ZONE 2 — EXPANDED: Well + Kitchen + Aromatics + Compost/Fodder/Biogas ═══ -->
+<rect x="92" y="432" width="416" height="210" rx="3" fill="#eaf3de" stroke="#639922" stroke-width="0.4" opacity="0.35"/>
+<text x="300" y="450" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="9" font-weight="700" fill="#1a3d05">Zone 2 — Kitchen Garden · Aromatics · Well · Compost · Fodder · Biogas</text>
+
+<!-- Farm Well -->
+<circle cx="205" cy="546" r="42" fill="#c2dff6" stroke="#185FA5" stroke-width="0.8"/>
+<circle cx="205" cy="546" r="30" fill="#9dc8f0" stroke="#185FA5" stroke-width="0.5"/>
+<text x="205" y="538" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="7.5" font-weight="700" fill="#042C53">Farm Well</text>
+<text x="205" y="551" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#185FA5">drip hub</text>
+<text x="205" y="563" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#185FA5">borewell</text>
+
+<!-- KITCHEN GARDEN — moved to Zone 2, left side -->
+<rect x="96"  y="440" width="96" height="132" rx="3" fill="#c8e495" stroke="#3B6D11" stroke-width="0.6"/>
+<text x="144" y="460" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="8" font-weight="700" fill="#27500A">Kitchen</text>
+<text x="144" y="473" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="8" font-weight="700" fill="#27500A">Garden</text>
+<text x="144" y="490" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#3B6D11">Veg · herbs · chilli</text>
+<text x="144" y="503" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#3B6D11">Tulsi · Curry leaf</text>
+<text x="144" y="516" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#3B6D11">Stevia sample bed</text>
+<line x1="104" y1="530" x2="184" y2="530" stroke="#3B6D11" stroke-width="0.4" opacity="0.4"/>
+<line x1="104" y1="542" x2="184" y2="542" stroke="#3B6D11" stroke-width="0.4" opacity="0.4"/>
+<line x1="104" y1="554" x2="184" y2="554" stroke="#3B6D11" stroke-width="0.4" opacity="0.4"/>
+<line x1="104" y1="566" x2="184" y2="566" stroke="#3B6D11" stroke-width="0.4" opacity="0.4"/>
+<text x="144" y="582" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">→ daily household use</text>
+
+<!-- Aromatic plots right of well -->
+<rect x="258" y="440" width="56" height="64" rx="2" fill="#d0f8e8" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="286" y="458" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" font-weight="700" fill="#04342C">Lemon-</text>
+<text x="286" y="469" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" font-weight="700" fill="#04342C">grass</text>
+<text x="286" y="482" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#0F6E56">0.5 ac</text>
+<text x="286" y="494" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#c0382b">₹1.5–4.5L</text>
+
+<rect x="258" y="510" width="56" height="62" rx="2" fill="#f0ead8" stroke="#8a5a00" stroke-width="0.5"/>
+<text x="286" y="527" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" font-weight="700" fill="#412402">Palma-</text>
+<text x="286" y="538" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" font-weight="700" fill="#412402">rosa</text>
+<text x="286" y="551" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#633806">0.5 ac</text>
+<text x="286" y="563" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#c0382b">₹1–2L</text>
+
+<rect x="322" y="440" width="52" height="64" rx="2" fill="#e8f0d0" stroke="#3B6D11" stroke-width="0.5"/>
+<text x="348" y="460" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" font-weight="700" fill="#1a3d05">Shatavari</text>
+<text x="348" y="473" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#3B6D11">beds</text>
+<text x="348" y="485" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#c0382b">₹4–7L/ac</text>
+<text x="348" y="497" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">18–20 mth</text>
+
+<rect x="322" y="510" width="52" height="62" rx="2" fill="#d8f5e8" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="348" y="527" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" font-weight="700" fill="#04342C">Aloe</text>
+<text x="348" y="540" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" font-weight="700" fill="#04342C">Vera</text>
+<text x="348" y="553" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#0F6E56">0.25 ac</text>
+<text x="348" y="565" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#c0382b">₹2–8L</text>
+
+<!-- Fodder crops -->
+<rect x="384" y="440" width="94" height="72" rx="2" fill="#d4edba" stroke="#3B6D11" stroke-width="0.5"/>
+<text x="431" y="458" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="7.5" font-weight="700" fill="#27500A">Fodder crops</text>
+<text x="431" y="471" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#3B6D11">Napier · Berseem</text>
+<text x="431" y="484" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#3B6D11">Jowar · Lucerne</text>
+<text x="431" y="497" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">→ cattle feed</text>
+
+<!-- Compost bays (adjacent to fodder) -->
+<rect x="384" y="518" width="60" height="60" rx="2" fill="#c8aa70" stroke="#7a5010" stroke-width="0.5"/>
+<text x="414" y="536" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" font-weight="700" fill="#3d2000">Compost</text>
+<text x="414" y="549" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#633806">Vermi · Jeev.</text>
+<text x="414" y="562" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#633806">→ fields + slurry</text>
+<text x="414" y="574" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#555">cow dung input</text>
+
+<!-- BIOGAS — CORRECTED SMALL SIZE (2m³ digester ~1.5m dia → small circle) -->
+<rect x="452" y="518" width="36" height="60" rx="2" fill="#f0e0b8" stroke="#b07820" stroke-width="0.7"/>
+<text x="470" y="534" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" font-weight="700" fill="#5a3000">🔥 Biogas</text>
+<!-- Dome — correct size: small compact -->
+<ellipse cx="470" cy="554" rx="14" ry="11" fill="#d4a850" stroke="#b07820" stroke-width="0.7"/>
+<text x="470" y="554" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5" fill="#3d2000">2m³</text>
+<text x="470" y="569" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#7a4500">NBMMP</text>
+
+<!-- Vetiver border note -->
+<text x="300" y="638" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#7a5010" font-style="italic">Vetiver border around Zone 2 — soil stabilisation + premium essential oil after 18 months</text>
+
+<!-- ═══ ZONE 1 — NURSERY (left) + ACTIVITY COURT (right) + CATTLE ═══ -->
+<rect x="92" y="650" width="416" height="172" rx="3" fill="#eaf3de" stroke="#97C459" stroke-width="0.4" opacity="0.4"/>
+<text x="300" y="669" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="9" font-weight="700" fill="#1a3d05">Zone 1 — Nursery · Activity Court · Dairy</text>
+
+<!-- NURSERY — shifted to left -->
+<rect x="98"  y="682" width="136" height="128" rx="3" fill="#b0e4c0" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="166" y="700" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="8" font-weight="700" fill="#04342C">🌱 Nursery</text>
+<text x="166" y="715" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#0F6E56">HVC sapling sales</text>
+<text x="166" y="728" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#0F6E56">Stevia · Shatavari</text>
+<text x="166" y="741" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#0F6E56">Safed Musli tubers</text>
+<text x="166" y="754" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#0F6E56">Lemongrass slips</text>
+<text x="166" y="767" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#0F6E56">Miyawaki seedlings</text>
+<rect x="110" y="780" width="112" height="20" rx="2" fill="#7dcf9e" stroke="#0F6E56" stroke-width="0.4"/>
+<text x="166" y="792" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#04342C">₹1.5–4.5L/yr</text>
+
+<!-- ACTIVITY COURT — open space in centre -->
+<rect x="248" y="682" width="140" height="128" rx="3" fill="#f0f8e8" stroke="#8fbe3a" stroke-width="0.8" stroke-dasharray="5 3"/>
+<text x="318" y="720" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="9" font-weight="700" fill="#3B6D11">Activity Space</text>
+<text x="318" y="738" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="8" fill="#639922">Badminton court</text>
+<text x="318" y="753" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7.5" fill="#639922">yoga · games</text>
+<text x="318" y="767" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7.5" fill="#639922">agri-tourism use</text>
+<text x="318" y="782" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#8fbe3a">open grass / packed mud</text>
+
+<!-- Cattle shed -->
+<rect x="400" y="682" width="104" height="128" rx="3" fill="#fad48a" stroke="#854F0B" stroke-width="0.5"/>
+<text x="452" y="700" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="7.5" font-weight="700" fill="#412402">Cattle shed</text>
+<text x="452" y="713" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#633806">4-cow capacity</text>
+<rect x="408" y="725" width="42" height="30" rx="3" fill="#F0A020" stroke="#633806" stroke-width="0.5"/>
+<text x="429" y="742" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#412402">Cow 1</text>
+<rect x="458" y="725" width="38" height="30" rx="3" fill="#F0A020" stroke="#633806" stroke-width="0.5"/>
+<text x="477" y="742" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#412402">Cow 2</text>
+<rect x="408" y="763" width="42" height="20" rx="3" fill="none" stroke="#F0A020" stroke-dasharray="3 2" stroke-width="0.5"/>
+<text x="429" y="775" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#854F0B">+soon</text>
+<rect x="458" y="763" width="38" height="20" rx="3" fill="none" stroke="#F0A020" stroke-dasharray="3 2" stroke-width="0.5"/>
+<text x="477" y="775" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#854F0B">+4</text>
+<text x="452" y="793" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#633806">Gir/Sahiwal · DEDS</text>
+<text x="452" y="805" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6" fill="#633806">dung→biogas+compost</text>
+
+<!-- ═══ ZONE 0 — Homestead ═══ -->
+<rect x="92" y="830" width="416" height="128" rx="3" fill="#d8edb8" stroke="#8fbe3a" stroke-width="0.8" opacity="0.6"/>
+<text x="300" y="848" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="9" font-weight="700" fill="#1a3d05">Zone 0 — Homestead &amp; Processing Core</text>
+
+<!-- Peepal top-left -->
+<circle cx="108" cy="862" r="13" fill="#4a8c1c" stroke="#27500A" stroke-width="1"/>
+<text x="108" y="862" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="7.5" fill="#fff">Peepal</text>
+
+<!-- House with solar+wind -->
+<rect x="126" y="840" width="112" height="106" rx="3" fill="#b8d98a" stroke="#3B6D11" stroke-width="0.6"/>
+<rect x="128" y="842" width="108" height="16" rx="2" fill="#1a3a8c" stroke="#0d1f5c" stroke-width="0.4"/>
+<text x="182" y="851" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#b8d0ff">☀ Solar panels</text>
+<text x="182" y="878" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="9" font-weight="700" fill="#27500A">House</text>
+<text x="182" y="894" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#3B6D11">🌀 Solar+Wind hybrid</text>
+<text x="182" y="907" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">MNRE · PM-KUSUM</text>
+<text x="182" y="920" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">powers cold store+pump</text>
+<text x="182" y="933" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">+processing+irrigation</text>
+
+<!-- 2 Neems top-centre -->
+<circle cx="278" cy="842" r="12" fill="#4a8c1c" stroke="#27500A" stroke-width="1"/>
+<text x="278" y="842" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="7.5" fill="#fff">Neem</text>
+<circle cx="320" cy="842" r="12" fill="#4a8c1c" stroke="#27500A" stroke-width="1"/>
+<text x="320" y="842" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="7.5" fill="#fff">Neem</text>
+
+<!-- Cold storage AIF -->
+<rect x="250" y="858" width="106" height="94" rx="3" fill="#b8d4f0" stroke="#185FA5" stroke-width="0.6"/>
+<text x="303" y="882" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="8" font-weight="700" fill="#042C53">Cold storage</text>
+<text x="303" y="896" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#185FA5">5–10 MT · AIF funded</text>
+<text x="303" y="910" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#185FA5">Community farmers</text>
+<text x="303" y="924" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">→ D2C fulfilment</text>
+<text x="303" y="937" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">→ distillate storage</text>
+
+<!-- Processing unit EXTENDED -->
+<rect x="364" y="858" width="144" height="94" rx="3" fill="#fad48a" stroke="#854F0B" stroke-width="0.7"/>
+<text x="436" y="876" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="8" font-weight="700" fill="#412402">Processing Unit</text>
+<text x="436" y="890" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#633806">Ghee · Honey · Pickles</text>
+<text x="436" y="903" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#633806">Essential oil distillation</text>
+<text x="436" y="916" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#633806">Herbal powders · Aloe gel</text>
+<text x="436" y="929" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="7" fill="#633806">Stevia · Turmeric latte</text>
+<text x="436" y="942" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">FSSAI · AIF distillation</text>
+
+<!-- Banyan top-right -->
+<circle cx="494" cy="862" r="13" fill="#4a8c1c" stroke="#27500A" stroke-width="1"/>
+<text x="494" y="862" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="7.5" fill="#fff">Banyan</text>
+
+<!-- ═══ FRONT FENCE — scented + 1 Gulmohar + 1 Pink Trumpet ═══ -->
+<rect x="18" y="966" width="564" height="54" rx="4" fill="#fbe4f0" stroke="#c4507a" stroke-width="0.8"/>
+<text x="300" y="984" text-anchor="middle" font-family="Playfair Display,Georgia" font-size="9" font-weight="700" fill="#4B1528">Front Fence — Scented &amp; Sacred Flowering · S-facing</text>
+<text x="300" y="1000" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="8" fill="#8a2448">Harshringar · Mogra · Champa · Raat ki Rani · Madhumalti · Juhi · Bela</text>
+<!-- 1 Gulmohar on front at 1/3 -->
+<circle cx="200" cy="995" r="10" fill="#c0382b" stroke="#7a1f1f" stroke-width="0.7"/>
+<text x="200" y="995" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="6" fill="#fff">Gulm</text>
+<!-- 1 Pink Trumpet on front at 2/3 -->
+<circle cx="390" cy="995" r="10" fill="#d966aa" stroke="#8a2448" stroke-width="0.7"/>
+<text x="390" y="995" text-anchor="middle" dominant-baseline="central" font-family="Source Serif 4,Georgia" font-size="5.5" fill="#fff">PkTrp</text>
+
+<!-- ROAD -->
+<rect x="18" y="1024" width="564" height="34" rx="0" fill="#ddd8cc" opacity="0.6"/>
+<text x="300" y="1043" text-anchor="middle" font-family="Source Serif 4,Georgia" font-size="8" fill="#777">Road / Main Entrance (South)</text>
+
+<!-- ABBREV KEY -->
+<rect x="18" y="1062" width="564" height="44" rx="3" fill="#f4f9e8" stroke="#8fbe3a" stroke-width="0.4"/>
+<text x="28" y="1078" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#1a3d05" font-weight="700">Abbreviations: </text>
+<text x="28" y="1090" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">Jam=Jamun · Aam=Mango · Gulm=Gulmohar · PkTrp=Pink Trumpet Tree · Aml=Amla · Guv=Guava · Anar=Pomegranate · Lem=Lemon · Mng=Moringa</text>
+<text x="28" y="1100" font-family="Source Serif 4,Georgia" font-size="6.5" fill="#555">Tul=Tulsi · Ash=Ashwagandha · Cur=Curry Leaf · Klm=Kalmegh · Ppw=Papaya · Bam=Bamboo · Vtv=Vetiver · Pop=Poplar · Shi=Shisham · Sub=Subabool · Nm=Neem</text>
+
+</svg>
+</div>
+</div><!-- end farm-col -->
+
+<!-- ═══════════ INFO PANELS ═══════════ -->
+<div class="info-col">
+
+<div class="rev-box">
+  <h3>💰 Revenue Projection — Year 3+</h3>
+  <div class="rev-row"><span>Mint relay (Field A)</span><span>₹40–80K</span></div>
+  <div class="rev-row"><span>Stevia + Turmeric + Ginger</span><span>₹1.5–4L</span></div>
+  <div class="rev-row"><span>Safed Musli / Shatavari</span><span>₹1.5–7L</span></div>
+  <div class="rev-row"><span>Lemongrass oil</span><span>₹1.5–4.5L</span></div>
+  <div class="rev-row"><span>Palmarosa oil</span><span>₹50K–2L</span></div>
+  <div class="rev-row"><span>Aloe Vera gel</span><span>₹50K–2L</span></div>
+  <div class="rev-row"><span>Shatavari (Zone 2 beds)</span><span>₹1–3L</span></div>
+  <div class="rev-row"><span>Dairy (2→4 cows)</span><span>₹1.7–3.1L</span></div>
+  <div class="rev-row"><span>Nursery HVC saplings</span><span>₹1.5–4.5L</span></div>
+  <div class="rev-row"><span>Cold storage community fees</span><span>₹60K–1.2L</span></div>
+  <div class="rev-row"><span>Processing outputs</span><span>₹1.5–3L</span></div>
+  <div class="rev-row"><span>Honey (10 hives)</span><span>₹60K–1.2L</span></div>
+  <div style="border-top:1px solid #8fbe3a;margin-top:7px;padding-top:7px;" class="rev-row">
+    <span style="font-weight:700">TOTAL</span><span class="big">₹8L–18L+</span>
+  </div>
+  <div style="font-size:.63rem;color:var(--lime);margin-top:3px">Conservative ₹8L · Mid ₹12L · With processing ₹18L+</div>
+</div>
+
+<div class="panel">
+  <div class="panel-hdr">🌸 Pink Trumpet Tree — Why This Choice</div>
+  <div class="panel-body">
+    <b>Tabebuia rosea</b> (Pink Trumpet / Pink Poui). Replaces Pink Cassia &amp; Bauhinia across all perimeters.<br/><br/>
+    <b>Why ideal for Lucknow:</b> Deciduous · mass pink flowering in Feb–Apr (bare branches, stunning effect) · Fast growing · UP climate hardy · Available at Forest Dept nurseries<br/><br/>
+    <b>Placement rule (all 4 sides):</b><br/>
+    — 1 Gulmohar at 1/3 of each side's length<br/>
+    — 1 Pink Trumpet at 2/3 of each side's length<br/>
+    — Front fence gets both as specimen trees set behind scented shrub row<br/><br/>
+    <b>Flowering calendar:</b> Gulmohar = May–Jun (fiery red) · Pink Trumpet = Feb–Apr (soft pink). Together they give colour for 4+ months of the year.
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-hdr">🔥 Biogas — Corrected Sizing</div>
+  <div class="panel-body">
+    <b>2 cows (start):</b> ~20kg dung/day → <b>1 m³ digester</b><br/>
+    <b>4-cow shed (full):</b> ~40kg dung/day → <b>2 m³ digester</b><br/><br/>
+    Physical size of 2 m³ fixed-dome:<br/>
+    ~1.5m diameter · ~1.5m tall · fits in 6–8 m² total with inlet/outlet<br/><br/>
+    <b>Output:</b> ~0.8–1.6 m³ gas/day → 2–4 hrs cooking on 1 burner<br/>
+    <b>Slurry:</b> nutrient-rich liquid fertiliser → directly to aromatic plots<br/>
+    <b>Subsidy:</b> NBMMP covers 30–50% cost. Full plant ₹15,000–25,000<br/><br/>
+    Previous v5 size was 4–5× too large. V6 shows correct compact footprint.
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-hdr">🗺 Key Layout Changes in V6</div>
+  <div class="panel-body">
+    <b>Pink Trumpet replaces</b> Pink Cassia &amp; Bauhinia on all perimeters<br/>
+    <b>1 Gulmohar + 1 Pink Trumpet</b> per side at 1/3 and 2/3 positions including front fence<br/>
+    <b>Kitchen garden → Zone 2</b> (left side, near well for easy daily watering)<br/>
+    <b>Nursery → left of Zone 1</b> (previously centre)<br/>
+    <b>Activity court (centre Zone 1)</b> — badminton · yoga · farm tours · agri-tourism use<br/>
+    <b>Biogas → correct 2 m³ size</b> adjacent to compost, correct proportional footprint<br/>
+    <b>Compost + Fodder</b> remain adjacent in Zone 2 right cluster
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-hdr">🏸 Activity Space — Possibilities</div>
+  <div class="panel-body">
+    The open centre of Zone 1 can serve multiple uses:<br/><br/>
+    <b>Daily:</b> Badminton court · yoga / meditation space · children's play<br/>
+    <b>Farm stays / agri-tourism:</b> Group activities · workshops · bonfires<br/>
+    <b>Seasonal:</b> Drying yard for herbs / turmeric during harvest season<br/>
+    <b>Surface options:</b> Packed mud (free) · grass lawn (low cost) · sand court (₹10–15K)<br/><br/>
+    Size: ~8m × 13.4m = standard singles badminton court fits comfortably in the space shown.
+  </div>
+</div>
+
+<div class="legend">
+  <h3>Map Legend</h3>
+  <div class="lg"><div class="ld" style="background:#2d6a0a"></div><span>L1 Canopy (Jamun, Mango)</span></div>
+  <div class="lg"><div class="ld" style="background:#5fa82e"></div><span>L2 Sub-canopy (Amla, Guava, Anar, Lemon, Moringa)</span></div>
+  <div class="lg"><div class="ld" style="background:#9ecf3e"></div><span>L3 Shrub (Curry leaf, Papaya, Bamboo)</span></div>
+  <div class="lg"><div class="ld" style="background:#c8e870"></div><span>L4 Herb (Tulsi, Ashwagandha, Kalmegh)</span></div>
+  <div class="lg"><div class="ld" style="background:#c0382b"></div><span>Gulmohar — 1 per side at 1/3</span></div>
+  <div class="lg"><div class="ld" style="background:#d966aa"></div><span>Pink Trumpet (Tabebuia) — 1 per side at 2/3</span></div>
+  <div class="lg"><div class="ls" style="background:#d4a020"></div><span>Beehives (E &amp; W perimeter)</span></div>
+  <div class="lg"><div class="ls" style="background:#9dc8f0"></div><span>Farm well (Zone 2)</span></div>
+  <div class="lg"><div class="ls" style="background:#d4a850"></div><span>Biogas dome (2 m³, compact)</span></div>
+  <div class="lg"><div class="ls" style="background:#f0f8e8; border:1px solid #8fbe3a"></div><span>Activity court (open space)</span></div>
+  <div class="lg"><div class="ls" style="background:#1a3a8c"></div><span>Solar panels (house roof)</span></div>
+  <div class="abbr">
+    <div><span>Jam</span>=Jamun</div><div><span>Aam</span>=Mango</div>
+    <div><span>Gulm</span>=Gulmohar</div><div><span>PkTrp</span>=Pink Trumpet</div>
+    <div><span>Aml</span>=Amla</div><div><span>Guv</span>=Guava</div>
+    <div><span>Anar</span>=Pomegranate</div><div><span>Lem</span>=Lemon</div>
+    <div><span>Mng</span>=Moringa</div><div><span>Tul</span>=Tulsi</div>
+    <div><span>Ash</span>=Ashwagandha</div><div><span>Cur</span>=Curry leaf</div>
+    <div><span>Klm</span>=Kalmegh</div><div><span>Ppw</span>=Papaya</div>
+    <div><span>Bam</span>=Bamboo</div><div><span>Vtv</span>=Vetiver</div>
+    <div><span>Pop</span>=Poplar</div><div><span>Shi</span>=Shisham</div>
+    <div><span>Sub</span>=Subabool</div><div><span>Nm</span>=Neem</div>
+  </div>
+</div>
+
+</div><!-- end info-col -->
+</div><!-- end wrap -->
+
+<p style="max-width:1160px;margin:18px auto 0;padding:0 14px;font-size:.67rem;color:var(--bark);font-style:italic;text-align:center;">
+Farm Layout v6 · Lucknow, UP · Permaculture + Miyawaki + HVC Medicinal &amp; Aromatic · Pink Trumpet replaces Pink Cassia &amp; Bauhinia · Correct 2m³ biogas · Kitchen in Zone 2 · Activity court in Zone 1
+</p>
+</body>
+</html>
